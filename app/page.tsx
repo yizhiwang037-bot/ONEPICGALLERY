@@ -4,14 +4,14 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="ONEPIC GALLERY 首页">
+        <a className="wordmark" href="/" aria-label="ONEPIC GALLERY 首页">
           <span>ONEPIC</span>
           <span>GALLERY</span>
         </a>
         <nav aria-label="主要导航">
           <a href="#works">ARTWORKS</a>
           <a href="#commercial">COMMERCIAL</a>
-          <a href="#about">ABOUT</a>
+          <a href="/info">INFO</a>
           <a href="#contact">CONTACT</a>
         </nav>
         <span className="header-note">HANGZHOU · CHINA</span>
@@ -45,7 +45,7 @@ export default function Home() {
             ONEPIC GALLERY 是位于杭州的独立摄影艺术空间。由摄影艺术家卢伟创立，
             以艺术作品为核心，在传统摄影工艺与当代视觉表达之间持续探索。
           </p>
-          <a className="text-link" href="#contact">了解艺廊与艺术家 <Arrow /></a>
+          <a className="text-link" href="/info">了解艺廊与艺术家 <Arrow /></a>
         </div>
       </section>
 
@@ -87,18 +87,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="founder">
+      <section className="founder" aria-labelledby="founder-name">
         <div>
           <p className="section-index">04 / FOUNDER</p>
-          <h2>卢伟<br /><em>Wei Lu</em></h2>
+          <h2 id="founder-name">卢伟<br /><em>Wei Lu</em></h2>
         </div>
         <blockquote>
           “摄影从来不只是关于人物或风景本身，<br />
           而是一场自我与自然、生命、时间之间的对话。”
         </blockquote>
-        <p className="founder-note">
+        <div className="founder-note">
+          <p>
           ONEPIC GALLERY 创始人、摄影艺术家。四十余年来持续以大画幅胶片及传统摄影工艺进行创作。
-        </p>
+          </p>
+          <a className="founder-link" href="/info">VIEW INFO <Arrow /></a>
+        </div>
       </section>
 
       <footer id="contact">
