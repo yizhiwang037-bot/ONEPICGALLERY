@@ -48,15 +48,16 @@ export default function InfoPage() {
       </header>
 
       <section className="info-hero">
+        <div className="info-identity">
+          <p className="eyebrow">ONEPIC GALLERY · FOUNDER</p>
+          <h1>卢伟<br /><em>WEI LU</em></h1>
+          <p>PHOTOGRAPHER &amp; ARTIST</p>
+        </div>
+      </section>
+
+      <section className="portrait-stage">
         <div className="founder-portrait image-placeholder" role="img" aria-label="创始人卢伟肖像待补充">
           <span>FOUNDER PORTRAIT · TO BE PLACED</span>
-        </div>
-        <div className="info-identity">
-          <p className="eyebrow">Founder · Photographer · Artist</p>
-          <h1>WEI LU<br /><em>卢伟</em></h1>
-          <div className="identity-line" />
-          <p>ONEPIC GALLERY 创始人<br />摄影艺术家</p>
-          <a className="text-link" href="#biography">阅读个人简介 <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -70,37 +71,25 @@ export default function InfoPage() {
             四十余年来，卢伟持续以摄影探索人与自然、生命及时间之间的关系。
           </p>
           <p>
-            个人简介正文将在资料确认后补充。这里将介绍艺术家的创作经历、对大画幅胶片与传统摄影工艺的坚持、
-            长期关注的主题，以及创立 ONEPIC GALLERY 的背景。页面将以中文为主，并为英文简介保留对应位置。
+            个人简介将在资料确认后补充。这里仅保留最必要的创作经历、摄影媒介与 ONEPIC GALLERY 创立背景。
           </p>
-          <p className="pending-note">BIOGRAPHY TEXT · 待补充正式个人简介</p>
+          <p className="profile-line">FOUNDER OF ONEPIC GALLERY · PHOTOGRAPHY · HANGZHOU</p>
         </div>
-        <aside className="profile-card" aria-label="艺术家资料">
-          <p>PROFILE</p>
-          <dl>
-            <div><dt>NAME</dt><dd>Wei Lu · 卢伟</dd></div>
-            <div><dt>ROLE</dt><dd>Founder / Artist</dd></div>
-            <div><dt>BASED IN</dt><dd>Hangzhou, China</dd></div>
-            <div><dt>MEDIUM</dt><dd>Photography</dd></div>
-            <div><dt>EMAIL</dt><dd><a href="mailto:545895927@qq.com">545895927@qq.com</a></dd></div>
-          </dl>
-        </aside>
       </section>
 
       <section className="exhibitions">
         <div className="exhibition-heading">
           <p className="section-index">02 / SELECTED EXHIBITIONS</p>
           <h2>展览经历</h2>
-          <p>正式展览名称、年份、城市与场馆将在资料确认后按时间倒序录入。</p>
+          <p>正式资料确认后，仅保留具有代表性的展览经历。</p>
         </div>
-        <div className="exhibition-list" aria-label="展览经历待补充">
-          {["20—", "20—", "20—", "20—"].map((year, index) => (
-            <div className="exhibition-row" key={index}>
+        <div className="exhibition-stories" aria-label="展览经历待补充">
+          {["20—", "20—", "20—"].map((year, index) => (
+            <article className="exhibition-story" key={index}>
               <span>{year}</span>
-              <p>展览名称待补充</p>
-              <p>城市 / 场馆</p>
-              <i>{String(index + 1).padStart(2, "0")}</i>
-            </div>
+              <h3>EXHIBITION TITLE</h3>
+              <p>City · Venue · Details to be confirmed</p>
+            </article>
           ))}
         </div>
       </section>
@@ -109,7 +98,7 @@ export default function InfoPage() {
         <div className="archive-heading">
           <p className="section-index">03 / EXHIBITION ARCHIVE</p>
           <h2>展览影像</h2>
-          <p>点击图片可打开大图预览。正式版本将按展览项目分组，并补充时间、地点与图片说明。</p>
+          <p>展览影像将以自由、连续的方式呈现。点击图片可打开大图预览。</p>
         </div>
         <div className="archive-grid">
           {archive.map((item, index) => (
