@@ -39,10 +39,10 @@ export default function InfoPage() {
           <span>ONEPIC</span><span>GALLERY</span>
         </a>
         <nav aria-label="主要导航">
-          <a href="/#works">ARTWORKS</a>
-          <a href="/#commercial">COMMERCIAL</a>
+          <a href="/about">ABOUT</a>
+          <a href="/artworks">ARTWORKS</a>
+          <a href="/commercial">COMMERCIAL</a>
           <a className="active-nav" href="/info" aria-current="page">INFO</a>
-          <a href="/#contact">CONTACT</a>
         </nav>
         <span className="header-note">WEI LU · 卢伟</span>
       </header>
@@ -112,7 +112,7 @@ export default function InfoPage() {
       <section className="info-end">
         <p>ONEPIC GALLERY</p>
         <h2>艺术发生于作品，<br />也发生于时间。</h2>
-        <a className="text-link" href="/#contact">联系艺廊 <span aria-hidden="true">↗</span></a>
+        <a className="text-link" href="mailto:545895927@qq.com">联系艺廊 <span aria-hidden="true">↗</span></a>
       </section>
 
       <footer className="info-footer">
