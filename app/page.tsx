@@ -66,7 +66,7 @@ export default function Home() {
 
       <footer className="home-footer" id="contact">
         <div><span>EMAIL</span><a href="mailto:545895927@qq.com">545895927@qq.com</a></div>
-        <div><span>SOCIAL MEDIA</span><p>XIAOHONGSHU<br />@ONEPIC GALLERY 卢伟<br />@ONEPIC 壹件艺术品肖像</p></div>
+        <div><span>RED NOTE</span><p>@ONEPIC GALLERY 卢伟<br />@ONEPIC 壹件艺术品肖像</p></div>
         <div><span>LOCATION</span><p>HANGZHOU<br />NANJING</p></div>
         <a className="home-back" href="#top">BACK TO TOP ↑</a>
       </footer>
