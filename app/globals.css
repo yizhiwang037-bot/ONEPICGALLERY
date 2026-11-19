@@ -112,8 +112,9 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .biography { padding: 170px 7vw 190px; border-top: 1px solid var(--line); display: block; text-align: center; }
 .bio-heading h2, .exhibition-heading h2, .archive-heading h2, .info-end h2 { margin: 0; font: 400 clamp(28px,3vw,44px)/1.15 Georgia,"Songti SC",serif; letter-spacing: -.015em; }
 .bio-copy { max-width: 720px; margin: 70px auto 0; }
-.bio-copy p { margin: 0 auto 34px; color: #878787; font: 15px/2.2 "Songti SC", STSong, serif; }
+.bio-copy p { margin: 0 auto 34px; color: #878787; font: 16px/2.2 "Songti SC", STSong, serif; }
 .bio-copy .bio-lead { color: #d9d9d6; font-size: 17px; line-height: 2; }
+.bio-copy .bio-quote { margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.1); color: #666; font: 12px/2 Arial,"PingFang SC",sans-serif; letter-spacing: .06em; }
 .bio-copy .profile-line { margin-top: 70px; color: #555; font: 8px/1.6 Arial,sans-serif; letter-spacing: .22em; }
 
 .exhibitions { padding: 170px 7vw 200px; background: #0b0b0b; text-align: center; }
@@ -123,7 +124,9 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .exhibition-story:nth-child(even) { align-self: flex-end; text-align: right; }
 .exhibition-story > span { display: block; margin-bottom: 22px; color: #555; font: 11px/1 Georgia,serif; letter-spacing: .18em; }
 .exhibition-story h3 { margin: 0; color: #d8d8d5; font: 300 clamp(24px,2.7vw,40px)/1.2 Georgia,serif; letter-spacing: .06em; }
-.exhibition-story p { margin: 22px 0 0; color: #626262; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+.exhibition-story h3 small { display:inline-block; margin-left:20px; color:#676767; font:400 12px/1.5 Arial,"PingFang SC",sans-serif; letter-spacing:.08em; vertical-align:.25em; white-space:nowrap; }
+.exhibition-story p { margin: 22px 0 0; color: #626262; font-size: 12px; letter-spacing: .12em; }
+.exhibition-story .exhibition-detail { color:#858585; font:14px/1.8 "Songti SC",STSong,serif; letter-spacing:.04em; }
 
 .archive { padding: 170px 3.4vw 200px; background: #070707; }
 .archive-heading { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; margin-bottom: 90px; }
@@ -278,6 +281,10 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .home-copy h1 { font-size:clamp(42px,10vw,64px); }
   .home-statement { margin:50px 0 36px; }
   .home-slideshow { min-height:68svh; }
+}
+
+@media (max-width: 900px) {
+  .info-header nav a:nth-child(4) { display:block; }
 }
 
 @media (max-width: 560px) {

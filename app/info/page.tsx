@@ -9,6 +9,15 @@ const archive = [
   { label: "展览现场照片 04", tone: "archive-tone-four" },
 ];
 
+const exhibitions = [
+  { year: "2025", title: "「国际摄影大展」", location: "平遥" },
+  { year: "2025", title: "「海这边看海那边—台湾百年摄影的演变与对望」影展", location: "泉州" },
+  { year: "2026", title: "「南博国际影展」", location: "大理" },
+  { year: "2026", title: "「時尚流聲：穿在身上的語言」影展", location: "中国台湾" },
+  { year: "2026", title: "《万物共生》系列入选英国伦敦设计周", location: "英国伦敦" },
+  { year: "2026", title: "利东秋季拍卖会", location: "", detail: "《万物共生》系列、《流动的生命》入选" },
+];
+
 export default function InfoPage() {
   const [active, setActive] = useState<number | null>(null);
 
@@ -63,17 +72,21 @@ export default function InfoPage() {
 
       <section className="biography" id="biography">
         <div className="bio-heading">
-          <p className="section-index">01 / BIOGRAPHY</p>
-          <h2>关于卢伟</h2>
+          <p className="section-index">01 / STATEMENT</p>
+          <h2>自序</h2>
         </div>
         <div className="bio-copy">
           <p className="bio-lead">
-            四十余年来，卢伟持续以摄影探索人与自然、生命及时间之间的关系。
+            我的摄影，从来不只是关于人像，<br />
+            它是我与自然，生命和时间的对话。<br />
+            每一次按下快门，都是对这三种永恒力量的探索。
           </p>
           <p>
-            个人简介将在资料确认后补充。这里仅保留最必要的创作经历、摄影媒介与 ONEPIC GALLERY 创立背景。
+            作为一名坚持用胶片和大画幅拍摄的摄影师，选择用最传统的工艺来创作；
+            选择一种生活的节奏，去探索更广阔的感知。我始终相信，摄影不只是瞬间的记录，
+            而是自我内心的哲思，是时间的沉淀，是一场守护心念的修行。
           </p>
-          <p className="profile-line">FOUNDER OF ONEPIC GALLERY · PHOTOGRAPHY · HANGZHOU</p>
+          <p className="bio-quote">“如果它是一张作品，那它最终的命运一定是要挂在墙上的。”——卢伟</p>
         </div>
       </section>
 
@@ -81,14 +94,14 @@ export default function InfoPage() {
         <div className="exhibition-heading">
           <p className="section-index">02 / SELECTED EXHIBITIONS</p>
           <h2>展览经历</h2>
-          <p>正式资料确认后，仅保留具有代表性的展览经历。</p>
+          <p>SELECTED EXHIBITIONS · 2025—2026</p>
         </div>
-        <div className="exhibition-stories" aria-label="展览经历待补充">
-          {["20—", "20—", "20—"].map((year, index) => (
-            <article className="exhibition-story" key={index}>
-              <span>{year}</span>
-              <h3>EXHIBITION TITLE</h3>
-              <p>City · Venue · Details to be confirmed</p>
+        <div className="exhibition-stories" aria-label="展览经历">
+          {exhibitions.map((exhibition) => (
+            <article className="exhibition-story" key={`${exhibition.year}-${exhibition.title}`}>
+              <span>{exhibition.year}</span>
+              <h3>{exhibition.title}{exhibition.location && <small>{exhibition.location}</small>}</h3>
+              {exhibition.detail && <p className="exhibition-detail">{exhibition.detail}</p>}
             </article>
           ))}
         </div>
