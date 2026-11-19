@@ -245,6 +245,8 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .home-footer > div > span { display:block; margin-bottom:17px; color:#5f5f5c; font-size:8px; letter-spacing:.21em; }
 .home-footer p, .home-footer div > a { margin:0; color:#aaa9a5; font:10px/1.9 Arial,"PingFang SC",sans-serif; letter-spacing:.04em; }
 .home-footer div > a:hover { color:#efefec; }
+.red-note-links a { color:inherit; transition:color .3s ease; }
+.red-note-links a:hover { color:#efefec; }
 .home-back { align-self:end; padding-bottom:5px; border-bottom:1px solid #555; color:#777773; font-size:8px; letter-spacing:.18em; }
 
 /* Temporary destinations keep navigation usable while each page is curated. */
