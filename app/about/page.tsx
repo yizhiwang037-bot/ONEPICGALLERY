@@ -1,6 +1,6 @@
 export default function AboutPage() {
   return (
-    <main className="holding-page">
+    <main className="holding-page" id="top">
       <a className="holding-wordmark" href="/">ONEPIC GALLERY</a>
       <div>
         <p>ABOUT</p>
