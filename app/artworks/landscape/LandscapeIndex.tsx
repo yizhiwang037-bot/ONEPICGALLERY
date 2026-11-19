@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useMemo, useRef } from "react";
+import { landscapeSeries } from "./landscapeData";
+
+export default function LandscapeIndex() {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const repeated = useMemo(() => [...landscapeSeries, ...landscapeSeries], []);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const move = () => {
+      if (!paused.current) {
+        viewport.scrollLeft += 0.28;
+        if (viewport.scrollLeft >= viewport.scrollWidth / 2) viewport.scrollLeft = 0;
+      }
+      frame = requestAnimationFrame(move);
+    };
+    frame = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <main className="series-page landscape-index" id="top">
+      <header className="home-header artwork-header">
+        <a className="home-wordmark" href="/" aria-label="ONEPIC GALLERY home"><span>ONEPIC</span><span>GALLERY</span></a>
+        <nav className="home-nav" aria-label="Primary navigation"><a href="/">HOME</a><a href="/about">ABOUT</a><a className="is-active" href="/artworks">ARTWORKS</a><a href="/commercial">COMMERCIAL</a><a href="/info">INFO</a></nav>
+      </header>
+
+      <section className="landscape-index-head">
+        <a href="/artworks">← ALL ARTWORKS</a>
+        <p>LANDSCAPE</p>
+        <span>NATURE · LIGHT · TIME</span>
+      </section>
+
+      <section
+        className="landscape-strip"
+        ref={viewportRef}
+        onPointerEnter={() => { paused.current = true; }}
+        onPointerLeave={() => { paused.current = false; }}
+        aria-label="Landscape series"
+      >
+        <div className="landscape-strip-track">
+          {repeated.map((series, index) => (
+            <a className="landscape-series-card" href={`/artworks/landscape/${series.slug}`} key={`${series.slug}-${index}`}>
+              <img src={series.cover.src} alt={series.cover.alt} style={{ objectPosition: series.cover.position }} />
+              <span>{series.name}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <div className="landscape-index-foot"><span>HOVER TO PAUSE</span><span>SELECT A SERIES</span></div>
+      <footer className="artworks-footer"><a href="/artworks">← BACK TO ARTWORKS</a><a href="#top">BACK TO TOP ↑</a></footer>
+    </main>
+  );
+}
