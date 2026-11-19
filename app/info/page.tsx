@@ -95,33 +95,34 @@ export default function InfoPage() {
       <section className="exhibitions">
         <div className="exhibition-heading">
           <p className="section-index">02 / SELECTED EXHIBITIONS</p>
-          <h2>展览经历</h2>
-          <p>SELECTED EXHIBITIONS · 2025—2026</p>
         </div>
         <div className="exhibition-stories" aria-label="展览经历">
           {exhibitions.map((exhibition) => (
             <article className="exhibition-story" key={`${exhibition.year}-${exhibition.title}`}>
               <span>{exhibition.year}</span>
-              <h3>{exhibition.title}{exhibition.location && <small>{exhibition.location}</small>}</h3>
-              {exhibition.detail && <p className="exhibition-detail">{exhibition.detail}</p>}
+              <p>{exhibition.title}{exhibition.location && <small>{exhibition.location}</small>}</p>
+              {exhibition.detail && <small className="exhibition-detail">{exhibition.detail}</small>}
             </article>
           ))}
         </div>
       </section>
 
-      <section className="archive">
-        <div className="archive-heading">
-          <p className="section-index">03 / EXHIBITION ARCHIVE</p>
-          <h2>展览影像</h2>
-          <p>展览影像将以自由、连续的方式呈现。点击图片可打开大图预览。</p>
-        </div>
-        <div className="archive-grid">
-          {archive.map((item, index) => (
-            <button className="archive-item" key={item.label} onClick={() => setActive(index)} aria-label={`放大查看${item.label}`}>
-              <img src={item.src} alt={item.label} style={{ objectPosition: item.position }} />
-              <span>{item.label}</span><i>VIEW +</i>
-            </button>
-          ))}
+      <section className="archive" aria-label="展览影像">
+        <div className="archive-viewport">
+          <div className="archive-track">
+            {[...archive, ...archive].map((item, index) => (
+              <button
+                className="archive-item"
+                key={`${item.label}-${index}`}
+                onClick={() => setActive(index % archive.length)}
+                aria-label={`放大查看${item.label}`}
+                aria-hidden={index >= archive.length}
+                tabIndex={index >= archive.length ? -1 : 0}
+              >
+                <img src={item.src} alt={index < archive.length ? item.label : ""} style={{ objectPosition: item.position }} />
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -143,7 +144,6 @@ export default function InfoPage() {
           <button className="lightbox-prev" onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label="上一张">←</button>
           <div className="lightbox-image" onClick={(e) => e.stopPropagation()} role="img" aria-label={archive[active].label}>
             <img src={archive[active].src} alt={archive[active].label} style={{ objectPosition: archive[active].position }} />
-            <span>{archive[active].label}</span>
           </div>
           <button className="lightbox-next" onClick={(e) => { e.stopPropagation(); move(1); }} aria-label="下一张">→</button>
           <p>{String(active + 1).padStart(2, "0")} / {String(archive.length).padStart(2, "0")}</p>
