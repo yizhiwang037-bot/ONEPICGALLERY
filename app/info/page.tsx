@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 const archive = [
-  { label: "展览现场照片 01", tone: "archive-tone-one" },
-  { label: "展览现场照片 02", tone: "archive-tone-two" },
-  { label: "展览现场照片 03", tone: "archive-tone-three" },
-  { label: "展览现场照片 04", tone: "archive-tone-four" },
+  { label: "展览现场 · 01", src: "/info/exhibition-01.jpg", position: "50% 50%" },
+  { label: "展览现场 · 02", src: "/info/exhibition-02.jpg", position: "50% 50%" },
+  { label: "展览现场 · 03", src: "/info/exhibition-03.jpg", position: "50% 50%" },
+  { label: "伦敦设计周 · 04", src: "/info/exhibition-04.jpg", position: "50% 58%" },
+  { label: "伦敦设计周 · 05", src: "/info/exhibition-05.jpg", position: "50% 50%" },
 ];
 
 const exhibitions = [
@@ -14,7 +15,7 @@ const exhibitions = [
   { year: "2025", title: "「海这边看海那边—台湾百年摄影的演变与对望」影展", location: "泉州" },
   { year: "2026", title: "「南博国际影展」", location: "大理" },
   { year: "2026", title: "「時尚流聲：穿在身上的語言」影展", location: "中国台湾" },
-  { year: "2026", title: "《万物共生》系列入选英国伦敦设计周", location: "英国伦敦" },
+  { year: "2026", title: "伦敦设计周展览《万物共生 SYMBIOSIS》", location: "英国伦敦" },
   { year: "2026", title: "利东秋季拍卖会", location: "", detail: "《万物共生》系列、《流动的生命》入选" },
 ];
 
@@ -65,9 +66,10 @@ export default function InfoPage() {
       </section>
 
       <section className="portrait-stage">
-        <div className="founder-portrait image-placeholder" role="img" aria-label="创始人卢伟肖像待补充">
-          <span>FOUNDER PORTRAIT · TO BE PLACED</span>
-        </div>
+        <figure className="founder-portrait">
+          <img src="/info/founder-lu-wei.jpg" alt="创始人卢伟使用大画幅相机进行摄影创作" />
+          <figcaption>卢伟 · LU WEI</figcaption>
+        </figure>
       </section>
 
       <section className="biography" id="biography">
@@ -115,7 +117,8 @@ export default function InfoPage() {
         </div>
         <div className="archive-grid">
           {archive.map((item, index) => (
-            <button className={`archive-item ${item.tone}`} key={item.label} onClick={() => setActive(index)} aria-label={`放大查看${item.label}`}>
+            <button className="archive-item" key={item.label} onClick={() => setActive(index)} aria-label={`放大查看${item.label}`}>
+              <img src={item.src} alt={item.label} style={{ objectPosition: item.position }} />
               <span>{item.label}</span><i>VIEW +</i>
             </button>
           ))}
@@ -138,8 +141,9 @@ export default function InfoPage() {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="展览照片大图预览" onClick={() => setActive(null)}>
           <button className="lightbox-close" onClick={() => setActive(null)} aria-label="关闭大图预览">CLOSE ×</button>
           <button className="lightbox-prev" onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label="上一张">←</button>
-          <div className={`lightbox-image ${archive[active].tone}`} onClick={(e) => e.stopPropagation()} role="img" aria-label={archive[active].label}>
-            <span>{archive[active].label} · IMAGE TO BE PLACED</span>
+          <div className="lightbox-image" onClick={(e) => e.stopPropagation()} role="img" aria-label={archive[active].label}>
+            <img src={archive[active].src} alt={archive[active].label} style={{ objectPosition: archive[active].position }} />
+            <span>{archive[active].label}</span>
           </div>
           <button className="lightbox-next" onClick={(e) => { e.stopPropagation(); move(1); }} aria-label="下一张">→</button>
           <p>{String(active + 1).padStart(2, "0")} / {String(archive.length).padStart(2, "0")}</p>
