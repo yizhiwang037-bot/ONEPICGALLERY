@@ -38,7 +38,6 @@ export default function Home() {
 
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-copy">
-          <p className="home-kicker">Photography · Art · Visual Creation</p>
           <h1 id="home-title">ONEPIC<br />GALLERY</h1>
           <p className="home-statement">LIFE·NATURE·TIME</p>
           <a className="home-explore" href="/artworks">Explore more <span aria-hidden="true">↗</span></a>
