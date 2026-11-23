@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 type Artwork = { src: string; title: string; position: string; ratio: number };
@@ -14,7 +14,26 @@ type Props = {
 export default function ArtworkSeries({ category, subtitle, works }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
+  const [transitioning, setTransitioning] = useState(false);
+  const transitionTimer = useRef<number | null>(null);
   const repeated = useMemo(() => [...works, ...works], [works]);
+
+  const changeActive = useCallback((nextIndex: number) => {
+    if (transitioning) return;
+    setTransitioning(true);
+    transitionTimer.current = window.setTimeout(() => {
+      setActive(nextIndex);
+      setTransitioning(false);
+      transitionTimer.current = null;
+    }, 560);
+  }, [transitioning]);
+
+  const close = useCallback(() => {
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+    transitionTimer.current = null;
+    setTransitioning(false);
+    setActive(null);
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -34,9 +53,9 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
   useEffect(() => {
     if (active === null) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActive(null);
-      if (event.key === "ArrowRight") setActive((active + 1) % works.length);
-      if (event.key === "ArrowLeft") setActive((active - 1 + works.length) % works.length);
+      if (event.key === "Escape") close();
+      if (event.key === "ArrowRight") changeActive((active + 1) % works.length);
+      if (event.key === "ArrowLeft") changeActive((active - 1 + works.length) % works.length);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -44,9 +63,15 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [active, works.length]);
+  }, [active, changeActive, close, works.length]);
 
-  const next = () => setActive((current) => current === null ? 0 : (current + 1) % works.length);
+  useEffect(() => () => {
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+  }, []);
+
+  const next = () => {
+    if (active !== null) changeActive((active + 1) % works.length);
+  };
 
   return (
     <main className="series-page" id="top">
@@ -93,8 +118,8 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
       <footer className="artworks-footer"><a href="/artworks">← BACK TO ARTWORKS</a><a href="#top">BACK TO TOP ↑</a></footer>
 
       {active !== null && (
-        <div className="series-lightbox" role="dialog" aria-modal="true" aria-label={`${works[active].title} enlarged`}>
-          <button className="series-close" onClick={() => setActive(null)}>CLOSE ×</button>
+        <div className={`series-lightbox${transitioning ? " is-transitioning" : ""}`} role="dialog" aria-modal="true" aria-label={`${works[active].title} enlarged`}>
+          <button className="series-close" onClick={close}>CLOSE ×</button>
           <button className="series-large" onClick={next} aria-label="Next artwork">
             <img src={works[active].src} alt={works[active].title} style={{ objectPosition: works[active].position }} />
           </button>

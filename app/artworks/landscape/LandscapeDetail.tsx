@@ -1,12 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { LandscapeSeries } from "./landscapeData";
 
 export default function LandscapeDetail({ series }: { series: LandscapeSeries }) {
   const [active, setActive] = useState(0);
-  const next = () => setActive((current) => (current + 1) % series.images.length);
-  const previous = () => setActive((current) => (current - 1 + series.images.length) % series.images.length);
+  const [transitioning, setTransitioning] = useState(false);
+  const transitionTimer = useRef<number | null>(null);
+
+  const changeActive = useCallback((nextIndex: number) => {
+    if (transitioning) return;
+    setTransitioning(true);
+    transitionTimer.current = window.setTimeout(() => {
+      setActive(nextIndex);
+      setTransitioning(false);
+      transitionTimer.current = null;
+    }, 560);
+  }, [transitioning]);
+
+  const next = useCallback(() => changeActive((active + 1) % series.images.length), [active, changeActive, series.images.length]);
+  const previous = useCallback(() => changeActive((active - 1 + series.images.length) % series.images.length), [active, changeActive, series.images.length]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -15,7 +28,11 @@ export default function LandscapeDetail({ series }: { series: LandscapeSeries })
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [next, previous]);
+
+  useEffect(() => () => {
+    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+  }, []);
 
   const image = series.images[active];
 
@@ -29,8 +46,8 @@ export default function LandscapeDetail({ series }: { series: LandscapeSeries })
 
       <section className="landscape-detail-stage" aria-live="polite">
         <button className="landscape-detail-previous" onClick={previous} aria-label="Previous image" />
-        <button className="landscape-detail-image" onClick={next} aria-label="Next image">
-          <img key={image.src} src={image.src} alt={image.alt} style={{ objectPosition: image.position }} />
+        <button className={`landscape-detail-image${transitioning ? " is-transitioning" : ""}`} onClick={next} aria-label="Next image">
+          <img src={image.src} alt={image.alt} style={{ objectPosition: image.position }} />
         </button>
         <button className="landscape-detail-next" onClick={next} aria-label="Next image" />
       </section>
