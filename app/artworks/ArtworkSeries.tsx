@@ -77,7 +77,6 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
                 onClick={() => setActive(original)}
               >
                 <span className="waterfall-image"><img src={work.src} alt={work.title} style={{ objectPosition: work.position }} /></span>
-                <span className="waterfall-caption"><i>{String(original + 1).padStart(2, "0")}</i>{work.title}</span>
               </button>
             );
           })}
