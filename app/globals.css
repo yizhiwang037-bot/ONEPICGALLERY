@@ -241,7 +241,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .home-counter { position:absolute; z-index:3; right:26px; bottom:23px; display:flex; align-items:center; gap:9px; color:rgba(255,255,255,.7); font-size:8px; letter-spacing:.14em; }
 .home-counter i { width:24px; height:1px; background:rgba(255,255,255,.48); }
 
-.home-footer { padding:52px 3.2vw 28px; display:grid; grid-template-columns:1.05fr 1.5fr .7fr auto; gap:5vw; align-items:start; border-top:1px solid rgba(255,255,255,.13); background:#050505; }
+.home-footer { padding:52px 3.2vw 28px; display:grid; grid-template-columns:1fr 1fr auto; gap:5vw; align-items:start; border-top:1px solid rgba(255,255,255,.13); background:#050505; }
 .global-contact-footer { position:relative; z-index:2; width:100%; }
 .home-footer > div > span { display:block; margin-bottom:17px; color:#5f5f5c; font-size:8px; letter-spacing:.21em; }
 .home-footer p, .home-footer div > a { margin:0; color:#aaa9a5; font:10px/1.9 Arial,"PingFang SC",sans-serif; letter-spacing:.04em; }
