@@ -110,7 +110,7 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
 
       <section className="series-names">
         <p>SERIES INDEX</p>
-        {["YUN NAN MEMORIES", "万物共生 SYMBIOSIS", "SERIES 03 — TO BE NAMED", "SERIES 04 — TO BE NAMED"].map((name, index) => (
+        {["YUN NAN MEMORIES", "万物共生 SYMBIOSIS", "CLASSIC", "SERIES 04 — TO BE NAMED"].map((name, index) => (
           <div key={name}><span>0{index + 1}</span><p>{name}</p></div>
         ))}
       </section>

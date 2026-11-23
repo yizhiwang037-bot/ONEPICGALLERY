@@ -13,6 +13,13 @@ const works = [
   { src: "/artworks/portrait/symbiosis/04.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1875 },
   { src: "/artworks/portrait/symbiosis/05.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1900 },
   { src: "/artworks/portrait/symbiosis/06.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1876 },
+  { src: "/artworks/portrait/classic/01.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1863 },
+  { src: "/artworks/portrait/classic/02.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1875 },
+  { src: "/artworks/portrait/classic/03.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1875 },
+  { src: "/artworks/portrait/classic/04.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1862 },
+  { src: "/artworks/portrait/classic/05.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1866 },
+  { src: "/artworks/portrait/classic/06.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1875 },
+  { src: "/artworks/portrait/classic/07.jpg", title: "CLASSIC", position: "50% 50%", ratio: 1500 / 1875 },
 ];
 
 export default function PortraitPage() {
