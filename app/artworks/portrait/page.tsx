@@ -7,6 +7,12 @@ const works = [
   { src: "/artworks/portrait/yun-nan-memories/04.jpg", title: "YUN NAN MEMORIES", position: "50% 50%", ratio: 1500 / 1479 },
   { src: "/artworks/portrait/yun-nan-memories/05.jpg", title: "YUN NAN MEMORIES", position: "50% 50%", ratio: 1500 / 1479 },
   { src: "/artworks/portrait/yun-nan-memories/06.jpg", title: "YUN NAN MEMORIES", position: "50% 50%", ratio: 1080 / 1440 },
+  { src: "/artworks/portrait/symbiosis/01.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1201 },
+  { src: "/artworks/portrait/symbiosis/02.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1855 },
+  { src: "/artworks/portrait/symbiosis/03.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1875 },
+  { src: "/artworks/portrait/symbiosis/04.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1875 },
+  { src: "/artworks/portrait/symbiosis/05.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1900 },
+  { src: "/artworks/portrait/symbiosis/06.jpg", title: "万物共生 SYMBIOSIS", position: "50% 50%", ratio: 1500 / 1876 },
 ];
 
 export default function PortraitPage() {
