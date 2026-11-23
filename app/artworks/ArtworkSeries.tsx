@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
-type Artwork = { src: string; title: string; position: string };
+type Artwork = { src: string; title: string; position: string; ratio: number };
 
 type Props = {
   category: "LANDSCAPE" | "PORTRAIT";
@@ -12,7 +13,6 @@ type Props = {
 
 export default function ArtworkSeries({ category, subtitle, works }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
   const [active, setActive] = useState<number | null>(null);
   const repeated = useMemo(() => [...works, ...works], [works]);
 
@@ -20,11 +20,11 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
     const track = trackRef.current;
     if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
+    let position = track.scrollLeft;
     const move = () => {
-      if (!paused.current) {
-        track.scrollLeft += 0.225;
-        if (track.scrollLeft >= track.scrollWidth / 2) track.scrollLeft = 0;
-      }
+      position += 0.225;
+      if (position >= track.scrollWidth / 2) position = 0;
+      track.scrollLeft = position;
       frame = requestAnimationFrame(move);
     };
     frame = requestAnimationFrame(move);
@@ -64,15 +64,18 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
       <section
         className="waterfall-viewport"
         ref={trackRef}
-        onPointerEnter={() => { paused.current = true; }}
-        onPointerLeave={() => { paused.current = false; }}
         aria-label={`${category} artworks`}
       >
         <div className="waterfall-track">
           {repeated.map((work, index) => {
             const original = index % works.length;
             return (
-              <button className={`waterfall-card card-${original % 5}`} key={`${work.src}-${index}`} onClick={() => setActive(original)}>
+              <button
+                className="waterfall-card"
+                key={`${work.src}-${index}`}
+                style={{ "--artwork-ratio": work.ratio } as CSSProperties}
+                onClick={() => setActive(original)}
+              >
                 <span className="waterfall-image"><img src={work.src} alt={work.title} style={{ objectPosition: work.position }} /></span>
                 <span className="waterfall-caption"><i>{String(original + 1).padStart(2, "0")}</i>{work.title}</span>
               </button>

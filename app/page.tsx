@@ -17,7 +17,7 @@ export default function Home() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
-    }, 2000);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 

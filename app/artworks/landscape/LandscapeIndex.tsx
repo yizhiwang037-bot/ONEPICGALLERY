@@ -12,10 +12,14 @@ export default function LandscapeIndex() {
     const viewport = viewportRef.current;
     if (!viewport || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
+    let position = viewport.scrollLeft;
     const move = () => {
       if (!paused.current) {
-        viewport.scrollLeft += 0.28;
-        if (viewport.scrollLeft >= viewport.scrollWidth / 2) viewport.scrollLeft = 0;
+        position += 0.14;
+        if (position >= viewport.scrollWidth / 2) position = 0;
+        viewport.scrollLeft = position;
+      } else {
+        position = viewport.scrollLeft;
       }
       frame = requestAnimationFrame(move);
     };
