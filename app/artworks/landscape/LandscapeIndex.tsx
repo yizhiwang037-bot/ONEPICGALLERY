@@ -49,7 +49,7 @@ export default function LandscapeIndex() {
       >
         <div className="landscape-strip-track">
           {repeated.map((series, index) => (
-            <a className="landscape-series-card" href={`/artworks/landscape/${series.slug}`} key={`${series.slug}-${index}`}>
+            <a className="series-index-card" href={`/artworks/landscape/${series.slug}`} key={`${series.slug}-${index}`}>
               <img src={series.cover.src} alt={series.cover.alt} style={{ objectPosition: series.cover.position }} />
               <span>{series.name}</span>
             </a>
@@ -58,6 +58,12 @@ export default function LandscapeIndex() {
       </section>
 
       <div className="landscape-index-foot"><span>HOVER TO PAUSE</span><span>SELECT A SERIES</span></div>
+      <section className="series-names">
+        <p>SERIES INDEX</p>
+        {landscapeSeries.map((series, index) => (
+          <a href={`/artworks/landscape/${series.slug}`} key={series.slug}><span>{String(index + 1).padStart(2, "0")}</span><p>{series.name}</p><em>VIEW SERIES</em></a>
+        ))}
+      </section>
       <footer className="artworks-footer"><a href="/artworks">← BACK TO ARTWORKS</a><a href="#top">BACK TO TOP ↑</a></footer>
     </main>
   );
