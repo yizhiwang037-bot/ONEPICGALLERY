@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import type { CSSProperties } from "react";
 
 type SeriesCard = {
   slug: string;
   name: string;
   href: string;
-  cover: { src: string; alt: string; position?: string };
+  cover: { src: string; alt: string; position?: string; ratio: number };
 };
 
 type Props = {
@@ -50,7 +51,7 @@ export default function ArtworkSeries({ category, subtitle, series }: Props) {
       <section className="landscape-strip" ref={viewportRef} aria-label={`${category} series`}>
         <div className="landscape-strip-track">
           {repeated.map((item, index) => (
-            <a className="series-index-card" href={item.href} key={`${item.slug}-${index}`}>
+            <a className="series-index-card" href={item.href} key={`${item.slug}-${index}`} style={{ "--cover-ratio": item.cover.ratio } as CSSProperties}>
               <img src={item.cover.src} alt={item.cover.alt} style={{ objectPosition: item.cover.position }} />
               <span>{item.name}</span>
             </a>

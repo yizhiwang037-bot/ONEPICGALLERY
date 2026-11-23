@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import type { CSSProperties } from "react";
 import { landscapeSeries } from "./landscapeData";
 
 export default function LandscapeIndex() {
@@ -49,7 +50,7 @@ export default function LandscapeIndex() {
       >
         <div className="landscape-strip-track">
           {repeated.map((series, index) => (
-            <a className="series-index-card" href={`/artworks/landscape/${series.slug}`} key={`${series.slug}-${index}`}>
+            <a className="series-index-card" href={`/artworks/landscape/${series.slug}`} key={`${series.slug}-${index}`} style={{ "--cover-ratio": series.cover.ratio } as CSSProperties}>
               <img src={series.cover.src} alt={series.cover.alt} style={{ objectPosition: series.cover.position }} />
               <span>{series.name}</span>
             </a>

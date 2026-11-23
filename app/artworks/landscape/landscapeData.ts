@@ -7,7 +7,7 @@ export type LandscapeImage = {
 export type LandscapeSeries = {
   slug: string;
   name: string;
-  cover: LandscapeImage;
+  cover: LandscapeImage & { ratio: number };
   images: LandscapeImage[];
 };
 
@@ -20,10 +20,10 @@ const images: LandscapeImage[] = [
 ];
 
 export const landscapeSeries: LandscapeSeries[] = [
-  { slug: "series-01", name: "SERIES 01", cover: images[0], images },
-  { slug: "series-02", name: "SERIES 02", cover: images[1], images: [images[1], images[2], images[3], images[4], images[0]] },
-  { slug: "series-03", name: "SERIES 03", cover: images[2], images: [images[2], images[4], images[0], images[3], images[1]] },
-  { slug: "series-04", name: "SERIES 04", cover: images[3], images: [images[3], images[0], images[4], images[1], images[2]] },
+  { slug: "series-01", name: "SERIES 01", cover: { ...images[0], ratio: 1802 / 2400 }, images },
+  { slug: "series-02", name: "SERIES 02", cover: { ...images[1], ratio: 1802 / 2400 }, images: [images[1], images[2], images[3], images[4], images[0]] },
+  { slug: "series-03", name: "SERIES 03", cover: { ...images[2], ratio: 1600 / 2400 }, images: [images[2], images[4], images[0], images[3], images[1]] },
+  { slug: "series-04", name: "SERIES 04", cover: { ...images[3], ratio: 1600 / 2400 }, images: [images[3], images[0], images[4], images[1], images[2]] },
 ];
 
 export function findLandscapeSeries(slug: string) {

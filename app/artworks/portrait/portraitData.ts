@@ -7,7 +7,7 @@ export type PortraitImage = {
 export type PortraitSeries = {
   slug: string;
   name: string;
-  cover: PortraitImage;
+  cover: PortraitImage & { ratio: number };
   images: PortraitImage[];
 };
 
@@ -40,9 +40,9 @@ const classicImages: PortraitImage[] = [
 ];
 
 export const portraitSeries: PortraitSeries[] = [
-  { slug: "yun-nan-memories", name: "YUN NAN MEMORIES", cover: yunNanImages[0], images: yunNanImages },
-  { slug: "symbiosis", name: "万物共生 SYMBIOSIS", cover: symbiosisImages[0], images: symbiosisImages },
-  { slug: "classic", name: "CLASSIC", cover: classicImages[0], images: classicImages },
+  { slug: "yun-nan-memories", name: "YUN NAN MEMORIES", cover: { ...yunNanImages[0], ratio: 1080 / 1440 }, images: yunNanImages },
+  { slug: "symbiosis", name: "万物共生 SYMBIOSIS", cover: { ...symbiosisImages[0], ratio: 1500 / 1201 }, images: symbiosisImages },
+  { slug: "classic", name: "CLASSIC", cover: { ...classicImages[0], ratio: 1500 / 1863 }, images: classicImages },
 ];
 
 export function findPortraitSeries(slug: string) {
