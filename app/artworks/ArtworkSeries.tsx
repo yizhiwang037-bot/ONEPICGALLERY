@@ -22,7 +22,7 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
     let frame = 0;
     const move = () => {
       if (!paused.current) {
-        track.scrollLeft += 0.45;
+        track.scrollLeft += 0.225;
         if (track.scrollLeft >= track.scrollWidth / 2) track.scrollLeft = 0;
       }
       frame = requestAnimationFrame(move);
@@ -83,7 +83,7 @@ export default function ArtworkSeries({ category, subtitle, works }: Props) {
 
       <section className="series-names">
         <p>SERIES INDEX</p>
-        {["SERIES 01 — TO BE NAMED", "SERIES 02 — TO BE NAMED", "SERIES 03 — TO BE NAMED", "SERIES 04 — TO BE NAMED"].map((name, index) => (
+        {["YUN NAN MEMORIES", "SERIES 02 — TO BE NAMED", "SERIES 03 — TO BE NAMED", "SERIES 04 — TO BE NAMED"].map((name, index) => (
           <div key={name}><span>0{index + 1}</span><p>{name}</p></div>
         ))}
       </section>
