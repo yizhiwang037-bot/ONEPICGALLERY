@@ -318,7 +318,8 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .series-heading > div > p { margin:18px 0 0; }
 .series-heading h1 { margin:0; color:#dededa; font:400 clamp(30px,4vw,58px)/1 Georgia,serif; letter-spacing:-.03em; }
 .series-heading > span { justify-self:end; text-align:right; }
-.waterfall-viewport { width:100%; overflow-x:auto; overflow-y:hidden; padding:0 3.2vw 24px; scrollbar-width:thin; scrollbar-color:#555 transparent; cursor:grab; }
+.waterfall-viewport { width:100%; overflow-x:auto; overflow-y:hidden; padding:0 3.2vw; scrollbar-width:none; cursor:grab; }
+.waterfall-viewport::-webkit-scrollbar { display:none; }
 .waterfall-viewport:active { cursor:grabbing; }
 .waterfall-track { width:max-content; height:clamp(340px,48vh,540px); display:flex; gap:clamp(18px,2vw,32px); align-items:center; padding-right:3.2vw; }
 .waterfall-card { position:relative; flex:0 0 auto; width:auto; height:clamp(240px,37vh,413px); aspect-ratio:var(--artwork-ratio); padding:0; border:0; background:none; color:inherit; cursor:zoom-in; text-align:left; transform-origin:center; transition:transform .65s cubic-bezier(.2,.7,.2,1); }
@@ -327,7 +328,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .waterfall-image img { width:100%; height:100%; object-fit:contain; filter:saturate(.78) brightness(.86); transition:filter .45s ease; }
 .waterfall-card:hover img { filter:saturate(.9) brightness(.95); }
 
-.series-names { padding:135px 3.2vw 120px; display:grid; grid-template-columns:1fr 3fr; border-top:1px solid rgba(255,255,255,.1); }
+.series-names { padding:42px 3.2vw 82px; display:grid; grid-template-columns:1fr 3fr; border-top:1px solid rgba(255,255,255,.1); }
 .series-names > p { margin:0; color:#555; font-size:8px; letter-spacing:.2em; }
 .series-names > div { grid-column:2; display:grid; grid-template-columns:70px 1fr; padding:18px 0; border-bottom:1px solid rgba(255,255,255,.1); color:#777; font-size:9px; letter-spacing:.14em; }
 .series-names > div:first-of-type { border-top:1px solid rgba(255,255,255,.1); }
@@ -385,7 +386,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .waterfall-viewport { padding-left:22px; }
   .waterfall-track { height:43svh; }
   .waterfall-card { width:auto; height:36svh; }
-  .series-names { padding:90px 22px; grid-template-columns:1fr; }
+  .series-names { padding:42px 22px 72px; grid-template-columns:1fr; }
   .series-names > p { margin-bottom:36px; }
   .series-names > div { grid-column:1; grid-template-columns:45px 1fr; }
   .series-lightbox { padding:54px 18px 22px; }
