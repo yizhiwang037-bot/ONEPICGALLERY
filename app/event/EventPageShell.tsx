@@ -17,9 +17,7 @@ export default function EventPageShell({ children }: { children?: ReactNode }) {
           <a href="/info">INFO</a>
         </nav>
       </header>
-      <section className="event-empty" aria-label="Event page content">
-        {children}
-      </section>
+      {children ?? <section className="event-empty" aria-label="Event page content" />}
     </main>
   );
 }

@@ -37,19 +37,15 @@ export default function EventMenu({ active = false }: EventMenuProps) {
         if (!event.currentTarget.contains(event.relatedTarget)) scheduleClose();
       }}
     >
-      <button
+      <a
         className="nav-event-trigger"
-        type="button"
+        href="/event"
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label="Open event menu"
-        onClick={() => {
-          cancelClose();
-          setOpen(true);
-        }}
+        aria-label="EVENT"
       >
         EVENT
-      </button>
+      </a>
       <div className="nav-event-panel" aria-label="Event sections" onPointerEnter={openMenu}>
         <div className="nav-event-panel-inner">
           <a href="/event/exhibitions">EXHIBITIONS</a>
