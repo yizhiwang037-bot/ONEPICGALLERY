@@ -13,14 +13,12 @@ export default function NewsPage() {
           <p className="news-title-en">2026 LIDONG AUTUMN AUCTION<br />THE FLOW OF LIFE &amp; SYMBIOSIS</p>
         </header>
 
-        <figure className="news-auction-hero">
-          <img src="/event/news/lidong-auction.jpg" alt="2026利东秋季拍卖会海报" />
-          <figcaption><span>LIDONG AUTUMN AUCTION</span><span>2026.12.12</span></figcaption>
-        </figure>
-
         <section className="news-work news-work-symbiosis">
           <figure>
             <img src="/artworks/portrait/symbiosis/02.jpg" alt="万物共生系列·02 SYMBIOSIS·02" />
+            <figcaption className="news-lot-link">
+              <a href="https://auction.lidong-auction.com/lot?auction_goods_id=12679" target="_blank" rel="noreferrer">点击跳转详情</a>
+            </figcaption>
           </figure>
           <div className="news-work-copy">
             <p className="news-work-index">WORK 01 / SYMBIOSIS</p>
@@ -43,6 +41,30 @@ export default function NewsPage() {
           </div>
           <figure>
             <img src="/event/news/flow-of-life.jpg" alt="流动的生命系列作品" />
+            <figcaption className="news-lot-link">
+              <a href="https://auction.lidong-auction.com/lot?auction_goods_id=12680" target="_blank" rel="noreferrer">点击跳转详情</a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="news-auction-closing" aria-labelledby="auction-details-title">
+          <div className="news-auction-details">
+            <p className="news-auction-kicker">AUCTION INFORMATION</p>
+            <h2 id="auction-details-title">利东秋季影像拍卖</h2>
+            <dl>
+              <div>
+                <dt>影像拍卖</dt>
+                <dd>12月12日13:00（北京时间）<br />06:00（中欧时）</dd>
+              </div>
+              <div>
+                <dt>拍卖地点</dt>
+                <dd>杭州良渚文化艺术中心（大屋顶）</dd>
+              </div>
+            </dl>
+          </div>
+          <figure className="news-auction-poster">
+            <img src="/event/news/lidong-auction.jpg" alt="利东秋季影像拍卖 2026年12月12日海报" />
+            <figcaption><span>LIDONG AUTUMN AUCTION</span><span>2026.12.12</span></figcaption>
           </figure>
         </section>
 
