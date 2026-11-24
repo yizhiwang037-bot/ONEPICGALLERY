@@ -1,3 +1,5 @@
+import EventMenu from "../components/EventMenu";
+
 const categories = [
   {
     title: "LANDSCAPE",
@@ -21,7 +23,7 @@ export default function ArtworksPage() {
       <header className="home-header artwork-header">
         <a className="home-wordmark" href="/" aria-label="ONEPIC GALLERY home"><span>ONEPIC</span><span>GALLERY</span></a>
         <nav className="home-nav" aria-label="Primary navigation">
-          <a href="/">HOME</a><a href="/about">ABOUT</a><a className="is-active" href="/artworks" aria-current="page">ARTWORKS</a><a href="/commercial">COMMERCIAL</a><a href="/info">INFO</a>
+          <a href="/">HOME</a><a href="/about">ABOUT</a><a className="is-active" href="/artworks" aria-current="page">ARTWORKS</a><EventMenu /><a href="/commercial">COMMERCIAL</a><a href="/info">INFO</a>
         </nav>
       </header>
 

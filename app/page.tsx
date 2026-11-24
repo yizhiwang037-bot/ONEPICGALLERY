@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import EventMenu from "./components/EventMenu";
 
 const slides = [
   { src: "/home/gallery-01.jpg", alt: "ONEPIC Gallery interior with a framed portrait and warm light", position: "50% 58%" },
@@ -31,6 +32,7 @@ export default function Home() {
           <a className="is-active" href="/" aria-current="page">HOME</a>
           <a href="/about">ABOUT</a>
           <a href="/artworks">ARTWORKS</a>
+          <EventMenu />
           <a href="/commercial">COMMERCIAL</a>
           <a href="/info">INFO</a>
         </nav>

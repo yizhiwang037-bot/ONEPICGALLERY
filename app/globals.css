@@ -217,6 +217,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .home-header {
   height: 88px; padding: 0 3.2vw; display: grid; grid-template-columns: 1fr auto;
   align-items: center; border-bottom: 1px solid rgba(255,255,255,.13); background: #050505;
+  position:relative; z-index:20;
 }
 .home-wordmark { display: flex; flex-direction: column; width: max-content; font: 600 14px/.88 Georgia,serif; letter-spacing: .02em; }
 .home-nav { display: flex; align-items: center; gap: clamp(18px,2.5vw,42px); }
@@ -224,6 +225,45 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .home-nav a::after { content:""; position:absolute; left:0; right:100%; bottom:5px; height:1px; background:#efefec; transition:right .35s ease; }
 .home-nav a:hover, .home-nav a.is-active { color:#efefec; }
 .home-nav a:hover::after, .home-nav a.is-active::after { right:0; }
+
+/* EVENT — full-width hover/focus menu inspired by the supplied interaction reference. */
+.nav-event { display:flex; align-items:center; }
+.nav-event-trigger {
+  appearance:none; border:0; border-radius:0; background:transparent; cursor:pointer;
+  position:relative; padding:12px 0; color:#8c8c89; font:inherit; font-size:9px;
+  letter-spacing:.2em; transition:color .3s ease;
+}
+.nav-event-trigger::after { content:""; position:absolute; left:0; right:100%; bottom:5px; height:1px; background:#efefec; transition:right .35s ease; }
+.nav-event:hover .nav-event-trigger,
+.nav-event:focus-within .nav-event-trigger,
+.nav-event.is-active .nav-event-trigger { color:#efefec; }
+.nav-event:hover .nav-event-trigger::after,
+.nav-event:focus-within .nav-event-trigger::after,
+.nav-event.is-active .nav-event-trigger::after { right:0; }
+.nav-event-panel {
+  position:absolute; z-index:30; top:100%; left:0; width:100%; min-height:148px;
+  border-bottom:1px solid rgba(255,255,255,.13); background:rgba(5,5,5,.98);
+  opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-7px);
+  transition:opacity .28s ease,transform .36s cubic-bezier(.2,.7,.2,1),visibility .28s;
+}
+.nav-event-panel-inner {
+  min-height:148px; display:flex; align-items:flex-start; justify-content:center;
+  gap:clamp(74px,10vw,170px); padding:42px 3.2vw;
+}
+.nav-event-panel .nav-event-panel-inner a {
+  min-width:112px; padding:12px 0 10px; color:#8c8c89; text-align:center;
+  font-size:9px; letter-spacing:.2em;
+}
+.nav-event:hover .nav-event-panel,
+.nav-event:focus-within .nav-event-panel { opacity:1; visibility:visible; pointer-events:auto; transform:none; }
+
+.site-header .nav-event-trigger { color:var(--ink); font-size:10px; letter-spacing:.16em; }
+.site-header .nav-event-panel { top:100%; background:rgba(7,7,7,.98); }
+.site-header .nav-event-panel .nav-event-panel-inner a { color:#858585; }
+.site-header .nav-event-panel .nav-event-panel-inner a:hover { color:var(--ink); }
+
+.event-page { min-height:100svh; background:#050505; color:#efefec; }
+.event-empty { min-height:calc(100svh - 88px); }
 
 .home-hero { min-height: calc(100svh - 88px); display:grid; grid-template-columns: minmax(340px,40%) minmax(0,60%); }
 .home-copy { padding: clamp(72px,9vh,118px) 5.8vw 58px 3.2vw; display:flex; flex-direction:column; align-items:flex-start; }
@@ -267,6 +307,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .home-header { height:auto; min-height:82px; padding:19px 22px; gap:24px; }
   .home-nav { gap:18px; max-width:68vw; overflow-x:auto; scrollbar-width:none; }
   .home-nav::-webkit-scrollbar { display:none; }
+  .nav-event-panel { position:fixed; top:82px; }
   .home-hero { min-height:0; grid-template-columns:1fr; }
   .home-copy { min-height:460px; padding:72px 22px 52px; }
   .home-kicker { margin-bottom:58px; }
@@ -282,6 +323,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 @media (max-width: 560px) {
   .home-header { grid-template-columns:1fr; align-items:start; }
   .home-nav { max-width:100%; width:100%; }
+  .nav-event-panel { top:126px; }
   .home-copy { min-height:430px; padding-top:62px; }
   .home-copy h1 { font-size:42px; }
   .home-statement { font-size:11px; }

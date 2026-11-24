@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import EventMenu from "../components/EventMenu";
 
 const archive = [
   { label: "展览现场 · 01", src: "/info/exhibition-01.jpg", position: "50% 50%" },
@@ -51,6 +52,7 @@ export default function InfoPage() {
         <nav aria-label="主要导航">
           <a href="/about">ABOUT</a>
           <a href="/artworks">ARTWORKS</a>
+          <EventMenu />
           <a href="/commercial">COMMERCIAL</a>
           <a className="active-nav" href="/info" aria-current="page">INFO</a>
         </nav>

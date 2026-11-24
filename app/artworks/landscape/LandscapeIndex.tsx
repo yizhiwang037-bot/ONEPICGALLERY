@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import { landscapeSeries } from "./landscapeData";
+import EventMenu from "../../components/EventMenu";
 
 export default function LandscapeIndex() {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export default function LandscapeIndex() {
     <main className="series-page landscape-index" id="top">
       <header className="home-header artwork-header">
         <a className="home-wordmark" href="/" aria-label="ONEPIC GALLERY home"><span>ONEPIC</span><span>GALLERY</span></a>
-        <nav className="home-nav" aria-label="Primary navigation"><a href="/">HOME</a><a href="/about">ABOUT</a><a className="is-active" href="/artworks">ARTWORKS</a><a href="/commercial">COMMERCIAL</a><a href="/info">INFO</a></nav>
+        <nav className="home-nav" aria-label="Primary navigation"><a href="/">HOME</a><a href="/about">ABOUT</a><a className="is-active" href="/artworks">ARTWORKS</a><EventMenu /><a href="/commercial">COMMERCIAL</a><a href="/info">INFO</a></nav>
       </header>
 
       <section className="landscape-index-head">
