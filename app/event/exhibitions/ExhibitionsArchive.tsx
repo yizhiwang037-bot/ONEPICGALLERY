@@ -14,8 +14,8 @@ const exhibitions = [
   { year: "2025", title: "「海这边看海那边—台湾百年摄影的演变与对望」影展", location: "泉州" },
   { year: "2026", title: "「南博国际影展」", location: "大理" },
   { year: "2026", title: "「時尚流聲：穿在身上的語言」影展", location: "中国台湾" },
-  { year: "2026", title: "伦敦设计周展览《万物共生 SYMBIOSIS》", location: "英国伦敦" },
-  { year: "2026", title: "利东秋季拍卖会", location: "", detail: "《万物共生》系列、《流动的生命》入选" },
+  { year: "2026", title: "伦敦设计周展览《万物共生 SYMBIOSIS》", location: "英国伦敦", href: "https://www.justartcollective.com/articles/exhibition-residual-what-never-stays" },
+  { year: "2026", title: "利东秋季拍卖会", location: "", detail: "《万物共生》系列、《流动的生命》入选", href: "https://auction.lidong-auction.com/sessionDetail?auction_special_id=8610" },
 ];
 
 export default function ExhibitionsArchive() {
@@ -45,7 +45,7 @@ export default function ExhibitionsArchive() {
   return <>
     <section className="event-exhibitions-head"><p>EVENT / EXHIBITIONS</p><h1>SELECTED<br />EXHIBITIONS</h1><span>展览与公共呈现<br />EXHIBITIONS &amp; PUBLIC PRESENTATIONS</span></section>
     <section className="event-exhibitions-list" aria-label="展览经历">
-      {exhibitions.map((item, index) => <article key={`${item.year}-${item.title}`}><span>{String(index + 1).padStart(2, "0")}</span><time>{item.year}</time><div><h2>{item.title}</h2>{item.detail && <p>{item.detail}</p>}</div><em>{item.location || "ONEPIC GALLERY"}</em></article>)}
+      {exhibitions.map((item, index) => <article key={`${item.year}-${item.title}`}><span>{String(index + 1).padStart(2, "0")}</span><time>{item.year}</time><div><h2>{item.href ? <a href={item.href} target="_blank" rel="noreferrer">{item.title}</a> : item.title}</h2>{item.detail && <p>{item.detail}</p>}</div><em>{item.location || "ONEPIC GALLERY"}</em></article>)}
     </section>
     <section className="event-exhibition-archive" aria-label="展览影像">
       <div className="event-exhibition-label"><p>EXHIBITION ARCHIVE</p><span>点击图片查看 / CLICK TO VIEW</span></div>
