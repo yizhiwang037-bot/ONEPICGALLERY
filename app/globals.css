@@ -159,13 +159,13 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .info-page { background: #070707; }
 .info-header { position: relative; background: #070707; }
 .active-nav::after { right: 0 !important; }
-.info-hero { min-height: 62vh; padding: 7vw; display: flex; align-items: center; justify-content: center; text-align: center; }
+.info-hero { min-height: 46vh; padding: clamp(76px,7vw,110px) 7vw; display: flex; align-items: center; justify-content: center; text-align: center; }
 .info-identity .eyebrow { margin-bottom: 34px; color: #666; font-size:9px; }
 .info-identity h1 { margin: 0; font: 300 clamp(26px,2.6vw,38px)/1 "Songti SC", Georgia, serif; letter-spacing: .12em; }
 .info-identity h1 em { display: inline-block; margin-top: 22px; color: #777; font: 400 .34em/1 Georgia, serif; letter-spacing: .34em; }
 .info-identity > p:not(.eyebrow) { margin: 28px 0 0; color: #555; font: 10px/1.8 Arial,sans-serif; letter-spacing: .2em; }
-.portrait-stage { padding: 30px 12vw 120px; }
-.founder-portrait { max-width: 920px; margin: 0 auto; background:#0b0b0b; }
+.portrait-stage { padding: 18px 12vw 110px; }
+.founder-portrait { width:min(42vw,520px); margin: 0 auto; background:#0b0b0b; }
 .founder-portrait img { display:block; width:100%; height:auto; }
 .founder-portrait figcaption { margin-top:12px; color:#5f5f5c; font:9px/1.6 Arial,"PingFang SC",sans-serif; letter-spacing:.14em; }
 
@@ -239,9 +239,9 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   footer { padding: 90px 22px 24px; }
   .footer-lead { display: block; }
   .footer-lead > a { display: block; margin-top: 46px; font-size: clamp(34px, 9vw, 54px); }
-  .info-hero { min-height: calc(100vh - 86px); padding: 90px 22px; }
-  .portrait-stage { padding: 30px 22px 100px; }
-  .founder-portrait { height: auto; width: 82%; }
+  .info-hero { min-height: 48svh; padding: 70px 22px; }
+  .portrait-stage { padding: 18px 22px 90px; }
+  .founder-portrait { height: auto; width:min(60vw,460px); }
   .biography { padding: 110px 22px 130px; }
   .bio-bilingual { grid-template-columns:1fr; gap:58px; margin-top:55px; }
   .bio-copy { margin:0 auto; }
@@ -261,7 +261,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .hero-art { width: 92%; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-lead > a { font-size: 9vw; }
-  .founder-portrait { width: 92%; height: auto; }
+  .founder-portrait { width: 74%; height: auto; }
   .info-identity h1 { font-size: clamp(25px,7.5vw,34px); }
   .exhibition-story { display:block; }
   .exhibition-story > span { display:block; margin-bottom:4px; }
