@@ -160,25 +160,25 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .info-header { position: relative; background: #070707; }
 .active-nav::after { right: 0 !important; }
 .info-hero { min-height: 62vh; padding: 7vw; display: flex; align-items: center; justify-content: center; text-align: center; }
-.info-identity .eyebrow { margin-bottom: 42px; color: #666; }
-.info-identity h1 { margin: 0; font: 300 clamp(30px,3.2vw,48px)/1 "Songti SC", Georgia, serif; letter-spacing: .12em; }
+.info-identity .eyebrow { margin-bottom: 34px; color: #666; font-size:9px; }
+.info-identity h1 { margin: 0; font: 300 clamp(26px,2.6vw,38px)/1 "Songti SC", Georgia, serif; letter-spacing: .12em; }
 .info-identity h1 em { display: inline-block; margin-top: 22px; color: #777; font: 400 .34em/1 Georgia, serif; letter-spacing: .34em; }
-.info-identity > p:not(.eyebrow) { margin: 32px 0 0; color: #555; font: 12px/1.8 Arial,sans-serif; letter-spacing: .2em; }
+.info-identity > p:not(.eyebrow) { margin: 28px 0 0; color: #555; font: 10px/1.8 Arial,sans-serif; letter-spacing: .2em; }
 .portrait-stage { padding: 30px 12vw 120px; }
 .founder-portrait { max-width: 920px; margin: 0 auto; background:#0b0b0b; }
 .founder-portrait img { display:block; width:100%; height:auto; }
-.founder-portrait figcaption { margin-top:14px; color:#5f5f5c; font:12px/1.6 Arial,"PingFang SC",sans-serif; letter-spacing:.14em; }
+.founder-portrait figcaption { margin-top:12px; color:#5f5f5c; font:9px/1.6 Arial,"PingFang SC",sans-serif; letter-spacing:.14em; }
 
 .biography { padding: 110px 7vw 135px; border-top: 1px solid var(--line); display: block; text-align: center; }
-.bio-heading h2, .info-end h2 { margin: 0; font: 400 clamp(21px,2vw,30px)/1.2 Georgia,"Songti SC",serif; letter-spacing: -.01em; }
+.bio-heading h2, .info-end h2 { margin: 0; font: 400 clamp(18px,1.6vw,24px)/1.2 Georgia,"Songti SC",serif; letter-spacing: -.01em; }
 .bio-heading > p { margin:12px 0 0; color:#555; font:8px/1 Arial,sans-serif; letter-spacing:.22em; }
 .bio-bilingual { max-width:1120px; margin:64px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:clamp(54px,8vw,120px); text-align:left; }
 .bio-copy { max-width: 650px; margin: 0; }
-.bio-copy p { margin: 0 auto 28px; color: #81817e; font: 16px/2 "Songti SC", STSong, serif; }
-.bio-copy .bio-lead { color: #c9c9c5; font-size: 16px; line-height: 1.95; }
-.bio-copy-en p { font-family:Georgia,"Times New Roman",serif; font-size:13px; line-height:1.85; }
-.bio-copy-en .bio-lead { font-size:14px; line-height:1.8; }
-.bio-copy .bio-quote { margin-top: 54px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); color: #60605e; font: 12px/1.9 Arial,"PingFang SC",sans-serif; letter-spacing: .04em; }
+.bio-copy p { margin: 0 auto 25px; color: #81817e; font: 14px/1.95 "Songti SC", STSong, serif; }
+.bio-copy .bio-lead { color: #c9c9c5; font-size: 14px; line-height: 1.9; }
+.bio-copy-en p { font-family:Georgia,"Times New Roman",serif; font-size:12px; line-height:1.8; }
+.bio-copy-en .bio-lead { font-size:13px; line-height:1.75; }
+.bio-copy .bio-quote { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); color: #60605e; font: 10px/1.85 Arial,"PingFang SC",sans-serif; letter-spacing: .04em; }
 .bio-copy .profile-line { margin-top: 70px; color: #555; font: 8px/1.6 Arial,sans-serif; letter-spacing: .22em; }
 
 .exhibitions { padding: 76px 7vw 88px; background: #0b0b0b; text-align: center; }
@@ -200,9 +200,9 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 @keyframes archive-drift { from { transform:translateX(0); } to { transform:translateX(calc(-50% - 9px)); } }
 
 .info-end { padding: 120px 7vw; background: #0b0b0b; color: var(--ink); border-top: 1px solid var(--line); }
-.info-end > p { margin: 0 0 42px; font-size: 12px; letter-spacing: .18em; color: rgba(255,255,255,.5); }
-.info-end h2 { max-width: 620px; font-size: clamp(22px,2.5vw,36px); line-height: 1.35; }
-.info-end .text-link { margin-top: 48px; border-color: #f5f2eb; }
+.info-end > p { margin: 0 0 36px; font-size: 9px; letter-spacing: .18em; color: rgba(255,255,255,.5); }
+.info-end h2 { max-width: 620px; font-size: clamp(19px,2vw,28px); line-height: 1.4; }
+.info-end .text-link { margin-top: 42px; border-color: #f5f2eb; font-size:9px; }
 .info-footer { padding: 34px 3.4vw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; background: #050505; }
 .info-footer > span, .info-footer > a:last-child { font-size: 8px; color: #87837c; letter-spacing: .12em; }
 .info-footer > a:last-child { justify-self: end; }
@@ -262,7 +262,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-lead > a { font-size: 9vw; }
   .founder-portrait { width: 92%; height: auto; }
-  .info-identity h1 { font-size: clamp(28px,8.5vw,40px); }
+  .info-identity h1 { font-size: clamp(25px,7.5vw,34px); }
   .exhibition-story { display:block; }
   .exhibition-story > span { display:block; margin-bottom:4px; }
   .exhibition-story > p small { margin-left:8px; }
