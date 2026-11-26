@@ -19,8 +19,8 @@ export default function AboutPage() {
 
       <section className="about-contact" aria-labelledby="about-title">
         <div className="about-title">
-          <p>ABOUT / CONTACT</p>
-          <h1 id="about-title">Contact Us<span>联系我们</span></h1>
+          <p>ABOUT</p>
+          <h1 id="about-title">About<span>关于我们</span></h1>
         </div>
 
         <div className="about-message">
