@@ -42,7 +42,7 @@ export default function AboutPage() {
         </figure>
 
         <figure className="about-image about-image-main">
-          <img src="/about/interior-window.jpg" alt="ONEPIC GALLERY 室内窗边的自然光与空间陈设" />
+          <img src="/about/interior-window.jpg" alt="ONEPIC GALLERY 木雕窗格与器物在自然光下的空间细节" />
           <figcaption>SPACE · LIGHT · TIME</figcaption>
         </figure>
       </section>
