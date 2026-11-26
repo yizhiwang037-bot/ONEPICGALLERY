@@ -25,8 +25,10 @@ export default function AboutPage() {
 
         <div className="about-message">
           <div className="about-copy">
-            <p lang="zh-CN">感谢您访问 ONEPIC GALLERY 官网。如果您想讨论您即将进行拍摄的项目，请参阅下面的联系方式部分。</p>
-            <p lang="en">Thank you for visiting ONEPIC GALLERY. If you’d like to discuss your upcoming project, please reach out through our contact information below.</p>
+            <p lang="zh-CN">坐落于西山脚下，隐于绿植与青山之间。没有城市的喧嚣，只有时间缓慢流淌的声音。</p>
+            <p lang="zh-CN">肖像、器物、空间、影像——不同的媒介，记录着不同的时间和场域。</p>
+            <p lang="zh-CN">ONEPIC GALLERY 容纳艺术，也容纳生活；连接传统与当代，也连接艺术家与公众。</p>
+            <p lang="zh-CN">我们希望，ONEPIC GALLERY 不只是一间艺廊，更是一处可以观看、交流与停留的美学空间。</p>
           </div>
           <div className="about-contact-row">
             <span>项目联系<br /><em>CONNECT</em></span>

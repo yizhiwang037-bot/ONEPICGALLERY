@@ -497,7 +497,8 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .about-message { grid-column:1; grid-row:2; max-width:700px; margin-top:clamp(95px,14vw,210px); padding-left:clamp(0px,8vw,142px); }
 .about-copy { max-width:600px; }
 .about-copy p { margin:0; color:#aaa9a5; font-size:clamp(15px,1.15vw,18px); line-height:1.95; }
-.about-copy p + p { margin-top:25px; color:#777773; font-size:clamp(14px,1vw,16px); line-height:1.85; }
+.about-copy p + p { margin-top:20px; }
+.about-copy p:last-child { margin-top:38px; }
 .about-contact-row { margin-top:clamp(60px,7vw,105px); padding:22px 0; display:grid; grid-template-columns:minmax(130px,.58fr) 1fr; align-items:center; border-top:1px solid rgba(255,255,255,.13); border-bottom:1px solid rgba(255,255,255,.13); }
 .about-contact-row span { color:#666663; font-size:12px; line-height:1.7; letter-spacing:.06em; }
 .about-contact-row em { color:#454542; font-size:8px; font-style:normal; letter-spacing:.18em; }
