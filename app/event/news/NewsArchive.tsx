@@ -1,58 +1,103 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
+
+const fashionImages = Array.from({ length: 8 }, (_, index) =>
+  `/event/news/fashion-in-flux/${String(index + 1).padStart(2, "0")}.jpg`,
+);
 
 export default function NewsArchive() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
-  const detailId = useId();
+  const [openNews, setOpenNews] = useState<"01" | "02" | null>(null);
+  const [previewNews, setPreviewNews] = useState<"01" | "02" | null>(null);
+
+  const toggleNews = (news: "01" | "02") => {
+    setOpenNews((current) => (current === news ? null : news));
+    setPreviewNews(null);
+  };
 
   return (
-    <article className={`news-archive${isOpen ? " is-open" : ""}`}>
-      <section className={`news-archive-stage${showPreview && !isOpen ? " has-preview" : ""}`} aria-label="NEWS archive">
+    <article className="news-archive">
+      <section className={`news-archive-stage${previewNews && !openNews ? " has-preview" : ""}`} aria-label="NEWS archive">
         <div className="news-archive-label">
           <span>NEWS</span>
           <span>ONEPIC GALLERY · ARCHIVE</span>
         </div>
 
         <figure className="news-hover-preview" aria-hidden="true">
-          <img src="/event/news/lidong-auction.jpg" alt="" />
+          <img
+            src={previewNews === "02" ? "/event/news/fashion-in-flux/01.jpg" : "/event/news/lidong-auction.jpg"}
+            alt=""
+          />
         </figure>
 
-        <div className="news-item-row">
-          <div className="news-item-meta">
-            <p>NEWS · 01</p>
-            <span>2026 · AUCTION</span>
+        <div className="news-list">
+          <div className="news-item-row">
+            <div className="news-item-meta">
+              <p>NEWS · 01</p>
+              <span>2026 · AUCTION</span>
+            </div>
+
+            <div
+              className="news-item-title"
+              tabIndex={0}
+              onMouseEnter={() => setPreviewNews("01")}
+              onMouseLeave={() => setPreviewNews(null)}
+              onFocus={() => setPreviewNews("01")}
+              onBlur={() => setPreviewNews(null)}
+            >
+              <h1>2026利东秋拍<br />《流动的生命》&amp;《万物共生》系列作品</h1>
+              <span className="news-preview-hint">HOVER TO PREVIEW</span>
+            </div>
+
+            <p className="news-title-en">2026 LIDONG AUTUMN AUCTION<br />THE FLOW OF LIFE &amp; SYMBIOSIS</p>
+
+            <button
+              className={`news-expand-button${openNews === "01" ? " is-open" : ""}`}
+              type="button"
+              aria-expanded={openNews === "01"}
+              aria-controls="news-detail-01"
+              aria-label={openNews === "01" ? "收起 NEWS 01 详情" : "展开 NEWS 01 详情"}
+              onClick={() => toggleNews("01")}
+            >
+              <span aria-hidden="true">{openNews === "01" ? "−" : "+"}</span>
+            </button>
           </div>
 
-          <div
-            className="news-item-title"
-            tabIndex={0}
-            onMouseEnter={() => setShowPreview(true)}
-            onMouseLeave={() => setShowPreview(false)}
-            onFocus={() => setShowPreview(true)}
-            onBlur={() => setShowPreview(false)}
-          >
-            <h1>2026利东秋拍<br />《流动的生命》&amp;《万物共生》系列作品</h1>
-            <span className="news-preview-hint">HOVER TO PREVIEW</span>
+          <div className="news-item-row">
+            <div className="news-item-meta">
+              <p>NEWS · 02</p>
+              <span>2026 · EXHIBITION</span>
+            </div>
+
+            <div
+              className="news-item-title"
+              tabIndex={0}
+              onMouseEnter={() => setPreviewNews("02")}
+              onMouseLeave={() => setPreviewNews(null)}
+              onFocus={() => setPreviewNews("02")}
+              onBlur={() => setPreviewNews(null)}
+            >
+              <h1>2026台北展·时尚流声<br />穿在身上的语言</h1>
+              <span className="news-preview-hint">HOVER TO PREVIEW</span>
+            </div>
+
+            <p className="news-title-en">FASHION IN FLUX<br />THE LANGUAGE WE WEAR</p>
+
+            <button
+              className={`news-expand-button${openNews === "02" ? " is-open" : ""}`}
+              type="button"
+              aria-expanded={openNews === "02"}
+              aria-controls="news-detail-02"
+              aria-label={openNews === "02" ? "收起 NEWS 02 详情" : "展开 NEWS 02 详情"}
+              onClick={() => toggleNews("02")}
+            >
+              <span aria-hidden="true">{openNews === "02" ? "−" : "+"}</span>
+            </button>
           </div>
-
-          <p className="news-title-en">2026 LIDONG AUTUMN AUCTION<br />THE FLOW OF LIFE &amp; SYMBIOSIS</p>
-
-          <button
-            className="news-expand-button"
-            type="button"
-            aria-expanded={isOpen}
-            aria-controls={detailId}
-            aria-label={isOpen ? "收起新闻详情" : "展开新闻详情"}
-            onClick={() => setIsOpen((open) => !open)}
-          >
-            <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
-          </button>
         </div>
       </section>
 
-      <div className="news-detail-shell" id={detailId} aria-hidden={!isOpen} inert={!isOpen}>
+      <div className={`news-detail-shell${openNews === "01" ? " is-open" : ""}`} id="news-detail-01" aria-hidden={openNews !== "01"} inert={openNews !== "01"}>
         <div className="news-detail">
           <div className="news-detail-inner">
             <section className="news-work news-work-symbiosis">
@@ -112,6 +157,72 @@ export default function NewsArchive() {
 
             <footer className="news-story-foot">
               <span>ONEPIC GALLERY · NEWS ARCHIVE</span>
+              <a href="#top">BACK TO TOP ↑</a>
+            </footer>
+          </div>
+        </div>
+      </div>
+
+      <div className={`news-detail-shell${openNews === "02" ? " is-open" : ""}`} id="news-detail-02" aria-hidden={openNews !== "02"} inert={openNews !== "02"}>
+        <div className="news-detail">
+          <div className="news-detail-inner news02-detail">
+            <section className="news02-intro" aria-labelledby="fashion-title">
+              <div className="news02-heading">
+                <p className="news-work-index">TAIPEI · 2026 / EXHIBITION</p>
+                <h2 id="fashion-title">2026台北展·时尚流声<br />穿在身上的语言</h2>
+                <p className="news02-title-en" lang="en">Fashion in Flux：The Language We Wear</p>
+              </div>
+              <div className="news02-copy">
+                <p>本次参展系列作品《当下的绽放》从摄影与时尚交会的视角出发，探讨身体如何在影像之中被看见、被记住，也如何逐渐成为承载文化意义与时代经验的存在。透过这些作品，我们重新思考一个看似日常却深刻的问题：我们如何穿着自己，又如何在他人的目光之中，慢慢看见自己。</p>
+                <p lang="en">This exhibition explores the intersection of photography and fashion, examining how the body is perceived and remembered within images—and how it gradually evolves into a vessel for cultural meaning and the experiences of an era. Through these works, we are invited to reconsider a question that is seemingly mundane yet profoundly significant: how do we dress ourselves, and how—through the gaze of others—do we come to see ourselves?</p>
+              </div>
+            </section>
+
+            <section className="news02-gallery" aria-label="《当下的绽放》系列作品横向播放">
+              <div className="news02-track">
+                {[0, 1].map((sequence) => (
+                  <div className="news02-sequence" key={sequence} aria-hidden={sequence === 1}>
+                    {fashionImages.map((src, index) => (
+                      <figure className="news02-frame" key={`${sequence}-${src}`}>
+                        <img src={src} alt={sequence === 0 ? `《当下的绽放》系列作品 ${String(index + 1).padStart(2, "0")}` : ""} />
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="news02-closing" aria-labelledby="fashion-details-title">
+              <div className="news-auction-details news02-details">
+                <p className="news-auction-kicker">EXHIBITION INFORMATION</p>
+                <h2 id="fashion-details-title">时尚流声：穿在身上的语言</h2>
+                <dl>
+                  <div>
+                    <dt>展期</dt>
+                    <dd>2026.10.27—2027.3.14</dd>
+                  </div>
+                  <div>
+                    <dt>地点</dt>
+                    <dd>台北国家摄影文化中心<br />201—203 展览室</dd>
+                  </div>
+                  <div>
+                    <dt>開館</dt>
+                    <dd>週二至週日 10:00—18:00</dd>
+                  </div>
+                  <div>
+                    <dt>休館</dt>
+                    <dd>週一 · 除夕 · 初一</dd>
+                  </div>
+                </dl>
+              </div>
+              <figure className="news02-poster">
+                <img src="/event/news/fashion-in-flux/poster.png" alt="Fashion in Flux 时尚流声：穿在身上的语言 展览主视觉海报" />
+                <figcaption><span>FASHION IN FLUX</span><span>TAIPEI · 2026</span></figcaption>
+              </figure>
+            </section>
+
+            <footer className="news-story-foot">
+              <span>ONEPIC GALLERY · NEWS ARCHIVE · 02</span>
               <a href="#top">BACK TO TOP ↑</a>
             </footer>
           </div>
