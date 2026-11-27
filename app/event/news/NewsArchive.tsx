@@ -217,7 +217,9 @@ export default function NewsArchive() {
               </div>
               <figure className="news02-poster">
                 <img src="/event/news/fashion-in-flux/poster.png" alt="Fashion in Flux 时尚流声：穿在身上的语言 展览主视觉海报" />
-                <figcaption><span>FASHION IN FLUX</span><span>TAIPEI · 2026</span></figcaption>
+                <figcaption className="news-lot-link">
+                  <a href="https://ncpi.ntmofa.gov.tw/News_Content_OnlineExhibitionPic.aspx?n=8005&amp;s=263486" target="_blank" rel="noreferrer">点击跳转官网</a>
+                </figcaption>
               </figure>
             </section>
 
