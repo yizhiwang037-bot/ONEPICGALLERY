@@ -421,7 +421,7 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 .news-item-meta p { margin:0 0 12px; color:#d6d6d1; font-size:9px; letter-spacing:.2em; }
 .news-item-meta span { color:#5f5f5c; font-size:8px; letter-spacing:.18em; }
 .news-item-title { position:relative; outline:none; cursor:default; }
-.news-item-title h1 { margin:0; color:#e7e7e3; font:400 clamp(19px,1.8vw,28px)/1.5 "Songti SC",STSong,Georgia,serif; letter-spacing:.02em; transition:color .35s ease; }
+.news-item-title h1 { margin:0; color:#e7e7e3; font:400 clamp(16px,1.35vw,22px)/1.55 "Songti SC",STSong,Georgia,serif; letter-spacing:.025em; transition:color .35s ease; }
 .news-item-title:hover h1,.news-item-title:focus-visible h1 { color:#fff; }
 .news-preview-hint { position:absolute; left:0; bottom:-27px; color:#454542; font-size:7px; letter-spacing:.18em; opacity:0; transition:opacity .35s ease; }
 .news-item-title:hover .news-preview-hint,.news-item-title:focus-visible .news-preview-hint { opacity:1; }
@@ -437,11 +437,11 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
 /* NEWS 02 — Fashion in Flux */
 .news02-detail { background:#070707; }
 .news02-intro { padding:clamp(120px,14vw,220px) 7vw clamp(90px,11vw,170px); display:grid; grid-template-columns:minmax(300px,.85fr) minmax(500px,1.15fr); gap:clamp(70px,11vw,180px); align-items:start; }
-.news02-heading h2 { margin:24px 0 18px; color:#d4d4cf; font:400 clamp(28px,3.1vw,52px)/1.42 "Songti SC",STSong,Georgia,serif; letter-spacing:.025em; }
-.news02-title-en { margin:0; max-width:420px; color:#696965; font:400 12px/1.7 Georgia,"Times New Roman",serif; letter-spacing:.08em; }
+.news02-heading h2 { margin:22px 0 16px; color:#d4d4cf; font:400 clamp(24px,2.25vw,38px)/1.48 "Songti SC",STSong,Georgia,serif; letter-spacing:.03em; }
+.news02-title-en { margin:0; max-width:420px; color:#696965; font:400 10px/1.75 Georgia,"Times New Roman",serif; letter-spacing:.1em; }
 .news02-copy { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,4vw,68px); padding-top:48px; }
-.news02-copy p { margin:0; color:#989893; font:16px/2.05 "Songti SC",STSong,serif; }
-.news02-copy p[lang="en"] { color:#777773; font-family:Georgia,"Times New Roman",serif; line-height:1.82; }
+.news02-copy p { margin:0; color:#989893; font:13px/1.95 "Songti SC",STSong,serif; letter-spacing:.018em; }
+.news02-copy p[lang="en"] { color:#777773; font-family:Georgia,"Times New Roman",serif; font-size:12px; line-height:1.78; letter-spacing:.01em; }
 .news02-gallery { width:100%; overflow:hidden; padding:0 0 clamp(120px,15vw,230px); }
 .news02-track { display:flex; width:max-content; animation:news02-marquee 72s linear infinite; will-change:transform; }
 .news02-sequence { display:flex; align-items:center; gap:28px; padding-right:28px; }
@@ -474,15 +474,16 @@ footer { background: #050505; color: var(--ink); padding: 120px 3.4vw 26px; }
   .news-item-row { grid-template-columns:1fr auto; gap:26px 18px; }
   .news-item-meta { grid-column:1 / -1; }
   .news-item-title { grid-column:1; }
-  .news-item-title h1 { font-size:19px; line-height:1.55; }
+  .news-item-title h1 { font-size:17px; line-height:1.58; }
   .news-title-en { grid-column:1; font-size:8px; }
   .news-expand-button { grid-column:2; grid-row:2 / span 2; align-self:end; width:42px; height:42px; }
   .news-preview-hint { display:none; }
   .news-item-row { padding:27px 0 31px; }
   .news02-intro { padding:88px 22px 74px; }
-  .news02-heading h2 { font-size:27px; }
+  .news02-heading h2 { font-size:23px; }
   .news02-copy { grid-template-columns:1fr; gap:30px; }
-  .news02-copy p { font-size:15px; }
+  .news02-copy p { font-size:14px; }
+  .news02-copy p[lang="en"] { font-size:13px; }
   .news02-frame img { height:min(58vh,480px); }
   .news02-sequence { gap:16px; padding-right:16px; }
   .news02-closing { grid-template-columns:1fr; gap:64px; padding:0 22px 100px; }
