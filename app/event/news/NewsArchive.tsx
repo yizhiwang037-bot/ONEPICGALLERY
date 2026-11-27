@@ -18,11 +18,6 @@ export default function NewsArchive() {
   return (
     <article className="news-archive">
       <section className={`news-archive-stage${previewNews && !openNews ? " has-preview" : ""}`} aria-label="NEWS archive">
-        <div className="news-archive-label">
-          <span>NEWS</span>
-          <span>ONEPIC GALLERY · ARCHIVE</span>
-        </div>
-
         <figure className="news-hover-preview" aria-hidden="true">
           <img
             src={previewNews === "02" ? "/event/news/fashion-in-flux/01.jpg" : "/event/news/lidong-auction.jpg"}
