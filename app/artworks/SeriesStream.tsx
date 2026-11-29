@@ -10,7 +10,7 @@ export type SeriesStreamImage = {
 };
 
 type Props = {
-  category: "LANDSCAPE" | "PORTRAIT";
+  category: "LANDSCAPE" | "PORTRAIT" | "BODY";
   seriesName: string;
   backHref: string;
   images: SeriesStreamImage[];

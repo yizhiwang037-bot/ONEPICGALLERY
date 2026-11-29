@@ -7,6 +7,7 @@ const categories = [
     href: "/artworks/landscape",
     image: "/home/gallery-05.jpg",
     alt: "Landscape series preview",
+    position: "45% 52%",
   },
   {
     title: "PORTRAIT",
@@ -14,6 +15,15 @@ const categories = [
     href: "/artworks/portrait",
     image: "/home/gallery-01.jpg",
     alt: "Portrait series preview",
+    position: "48% 58%",
+  },
+  {
+    title: "BODY",
+    note: "BODY · FORM · NATURE",
+    href: "/artworks/body",
+    image: "/artworks/body/symbiosis/01.jpg",
+    alt: "Body series preview from 万物共生 SYMBIOSIS",
+    position: "50% 50%",
   },
 ];
 
@@ -29,14 +39,14 @@ export default function ArtworksPage() {
 
       <div className="artworks-intro">
         <p>SELECTED ARTWORKS</p>
-        <span>02 CATEGORIES</span>
+        <span>03 CATEGORIES</span>
       </div>
 
       <section className="category-grid" aria-label="Artwork categories">
-        {categories.map((category, index) => (
+        {categories.map((category) => (
           <a className="category-card" href={category.href} key={category.title}>
             <div className="category-image">
-              <img src={category.image} alt={category.alt} style={{ objectPosition: index === 0 ? "45% 52%" : "48% 58%" }} />
+              <img src={category.image} alt={category.alt} style={{ objectPosition: category.position }} />
               <span>VIEW SERIES ↗</span>
             </div>
             <div className="category-meta">

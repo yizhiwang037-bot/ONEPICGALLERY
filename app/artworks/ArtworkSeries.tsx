@@ -12,7 +12,7 @@ type SeriesCard = {
 };
 
 type Props = {
-  category: "LANDSCAPE" | "PORTRAIT";
+  category: "LANDSCAPE" | "PORTRAIT" | "BODY";
   subtitle: string;
   series: SeriesCard[];
 };

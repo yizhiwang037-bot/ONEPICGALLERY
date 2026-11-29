@@ -20,15 +20,6 @@ const yunNanImages: PortraitImage[] = [
   { src: "/artworks/portrait/yun-nan-memories/06.jpg", alt: "YUN NAN MEMORIES artwork 06" },
 ];
 
-const symbiosisImages: PortraitImage[] = [
-  { src: "/artworks/portrait/symbiosis/01.jpg", alt: "万物共生 SYMBIOSIS artwork 01" },
-  { src: "/artworks/portrait/symbiosis/02.jpg", alt: "万物共生 SYMBIOSIS artwork 02" },
-  { src: "/artworks/portrait/symbiosis/03.jpg", alt: "万物共生 SYMBIOSIS artwork 03" },
-  { src: "/artworks/portrait/symbiosis/04.jpg", alt: "万物共生 SYMBIOSIS artwork 04" },
-  { src: "/artworks/portrait/symbiosis/05.jpg", alt: "万物共生 SYMBIOSIS artwork 05" },
-  { src: "/artworks/portrait/symbiosis/06.jpg", alt: "万物共生 SYMBIOSIS artwork 06" },
-];
-
 const classicImages: PortraitImage[] = [
   { src: "/artworks/portrait/classic/01.jpg", alt: "CLASSIC artwork 01" },
   { src: "/artworks/portrait/classic/02.jpg", alt: "CLASSIC artwork 02" },
@@ -54,7 +45,6 @@ const blackAndWhiteImages: PortraitImage[] = [
 
 export const portraitSeries: PortraitSeries[] = [
   { slug: "yun-nan-memories", name: "YUN NAN MEMORIES", cover: { ...yunNanImages[0], ratio: 1080 / 1440 }, images: yunNanImages },
-  { slug: "symbiosis", name: "万物共生 SYMBIOSIS", cover: { ...symbiosisImages[0], ratio: 1500 / 1201 }, images: symbiosisImages },
   { slug: "classic", name: "CLASSIC", cover: { ...classicImages[0], ratio: 1500 / 1863 }, images: classicImages },
   { slug: "bw", name: "黑白 B&W", cover: { ...blackAndWhiteImages[0], ratio: 1500 / 1890 }, images: blackAndWhiteImages },
 ];

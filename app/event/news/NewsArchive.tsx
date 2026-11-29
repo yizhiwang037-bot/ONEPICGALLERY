@@ -97,7 +97,7 @@ export default function NewsArchive() {
           <div className="news-detail-inner">
             <section className="news-work news-work-symbiosis">
               <figure>
-                <img src="/artworks/portrait/symbiosis/02.jpg" alt="万物共生系列·02 SYMBIOSIS·02" />
+                <img src="/artworks/body/symbiosis/02.jpg" alt="万物共生系列·02 SYMBIOSIS·02" />
                 <figcaption className="news-lot-link">
                   <a href="https://auction.lidong-auction.com/lot?auction_goods_id=12679" target="_blank" rel="noreferrer">点击跳转详情</a>
                 </figcaption>
