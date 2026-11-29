@@ -43,7 +43,7 @@ export default function ArtworksPage() {
       </div>
 
       <section className="category-grid" aria-label="Artwork categories">
-        {categories.map((category) => (
+        {categories.map((category, index) => (
           <a className="category-card" href={category.href} key={category.title}>
             <div className="category-image">
               <img src={category.image} alt={category.alt} style={{ objectPosition: category.position }} />
